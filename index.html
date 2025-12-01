@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<canvas id="myCanvas" width="450" height="450" onclick="Crtaj()">
+Your browser does not support the HTML canvas tag.
+</canvas>
+<br>
+<button onclick="Restartuj()" id="btn" style="background-color: green;">Pokreni ponovo igru</button>
+
+<script>
+var canvasSetup = document.getElementById("myCanvas");
+var ctx = canvasSetup.getContext("2d");
+
+function nacrtajMrezu(){
+ctx.lineWidth = 1;
+ctx.beginPath();
+ctx.moveTo(150, 0);
+ctx.lineTo(150, 450);
+ctx.stroke();
+ctx.moveTo(300, 0);
+ctx.lineTo(300, 450);
+ctx.stroke();
+ctx.moveTo(0, 150);
+ctx.lineTo(450, 150);
+ctx.stroke();
+ctx.moveTo(0, 300);
+ctx.lineTo(450, 300);
+ctx.stroke();
+}
+nacrtajMrezu();
+
+var broj = 0;
+ctx.lineWidth = 5;
+var polja = ["","","","","","","","",""];
+
+function provjeriPobjedu() {
+var linije = [
+[0,1,2],[3,4,5],[6,7,8],
+[0,3,6],[1,4,7],[2,5,8],
+[0,4,8],[2,4,6]
+];
+for (var i=0;i<linije.length;i++){
+var a = linije[i][0];
+var b = linije[i][1];
+var c = linije[i][2];
+if(polja[a]!="" && polja[a]==polja[b] && polja[a]==polja[c]){
+alert("Čestitam pobjedniku " + polja[a] + "!");
+return true;
+}
+}
+return false;
+}
+
+function Restartuj(){
+ctx.clearRect(0,0,450,450);
+broj = 0;
+polja = ["","","","","","","","",""];
+nacrtajMrezu();
+}
+
+function Crtaj(){
+ctx.lineWidth = 5;
+let elemLeft = myCanvas.offsetLeft + myCanvas.clientLeft;
+let elemTop = myCanvas.offsetTop + myCanvas.clientTop;
+
+var x = event.pageX - elemLeft;
+var y = event.pageY - elemTop;
+
+// SMANJEN KRUG
+let r = 40;
+
+function crtajO(cx, cy){
+ctx.beginPath();
+ctx.arc(cx, cy, r, 0, 2 * Math.PI);
+ctx.fill();
+}
+
+function crtajX(x1,y1,x2,y2,x3,y3,x4,y4){
+ctx.strokeStyle = "pink";
+ctx.beginPath();
+ctx.moveTo(x1,y1);
+ctx.lineTo(x2,y2);
+ctx.stroke();
+ctx.moveTo(x3,y3);
+ctx.lineTo(x4,y4);
+ctx.stroke();
+}
+
+// 9 polja:
+if(x<150 && y<150){
+var cur=broj;
+if(broj==0){ crtajO(75,75); broj=1; }
+else { crtajX(20,20,130,130,20,130,130,20); broj=0; }
+polja[0]=(cur==0?"O":"X");
+provjeriPobjedu();
+}
+
+if(x>150 && x<300 && y<150){
+var cur=broj;
+if(broj==0){ crtajO(225,75); broj=1; }
+else { crtajX(170,20,280,130,170,130,280,20); broj=0; }
+polja[1]=(cur==0?"O":"X");
+provjeriPobjedu();
+}
+
+if(x>300 && y<150){
+var cur=broj;
+if(broj==0){ crtajO(375,75); broj=1; }
+else { crtajX(320,20,430,130,320,130,430,20); broj=0; }
+polja[2]=(cur==0?"O":"X");
+provjeriPobjedu();
+}
+
+if(x<150 && y>150 && y<300){
+var cur=broj;
+if(broj==0){ crtajO(75,225); broj=1; }
+else { crtajX(20,170,130,280,20,280,130,170); broj=0; }
+polja[3]=(cur==0?"O":"X");
+provjeriPobjedu();
+}
+
+if(x>150 && x<300 && y>150 && y<300){
+var cur=broj;
+if(broj==0){ crtajO(225,225); broj=1; }
+else { crtajX(170,170,280,280,170,280,280,170); broj=0; }
+polja[4]=(cur==0?"O":"X");
+provjeriPobjedu();
+}
+
+if(x>300 && y>150 && y<300){
+var cur=broj;
+if(broj==0){ crtajO(375,225); broj=1; }
+else { crtajX(320,170,430,280,320,280,430,170); broj=0; }
+polja[5]=(cur==0?"O":"X");
+provjeriPobjedu();
+}
+
+if(x<150 && y>300){
+var cur=broj;
+if(broj==0){ crtajO(75,375); broj=1; }
+else { crtajX(20,320,130,430,20,430,130,320); broj=0; }
+polja[6]=(cur==0?"O":"X");
+provjeriPobjedu();
+}
+
+if(x>150 && x<300 && y>300){
+var cur=broj;
+if(broj==0){ crtajO(225,375); broj=1; }
+else { crtajX(170,320,280,430,170,430,280,320); broj=0; }
+polja[7]=(cur==0?"O":"X");
+provjeriPobjedu();
+}
+
+if(x>300 && y>300){
+var cur=broj;
+if(broj==0){ crtajO(375,375); broj=1; }
+else { crtajX(320,320,430,430,320,430,430,320); broj=0; }
+polja[8]=(cur==0?"O":"X");
+provjeriPobjedu();
+}
+}
+</script>
+
+</body>
+</html>
